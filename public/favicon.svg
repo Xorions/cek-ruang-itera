@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ruang ITERA">
+  <rect width="64" height="64" rx="15" fill="#0b2118"/>
+  <g transform="translate(16 16)" fill="none" stroke="#ddf56b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.5 25V8.25A1.75 1.75 0 0 1 8.25 6.5H17a5.5 5.5 0 0 1 5.5 5.5v13"/>
+    <path d="M6.5 25h19M12 25v-7.5h6V25"/>
+  </g>
+  <circle cx="38.5" cy="26" r="2.25" fill="#ddf56b"/>
+</svg>
