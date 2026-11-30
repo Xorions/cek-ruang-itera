@@ -96,7 +96,7 @@ interface FooterProps {
 
 export function Footer({ sourceUrl, mode }: FooterProps) {
   return (
-    <footer className="mt-10 border-t border-line/90 pb-8 pt-7">
+    <footer className="mt-10 border-t border-line/90 pb-12 pt-7">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-lime">
@@ -110,6 +110,17 @@ export function Footer({ sourceUrl, mode }: FooterProps) {
               Alat bantu pengecekan ruang dari data perizinan Sarpras. Proyek independen,
               bukan situs resmi ITERA. Selalu konfirmasi ketersediaan ke pengelola gedung.
             </p>
+            <p className="mt-2 text-[10px] font-semibold text-faint">
+              Dibuat oleh{' '}
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-brand-strong underline-offset-2 transition hover:text-brand hover:underline"
+              >
+                Xorions
+              </a>
+            </p>
           </div>
         </div>
         <div className="text-[10px] leading-5 text-faint sm:text-right">
@@ -122,9 +133,14 @@ export function Footer({ sourceUrl, mode }: FooterProps) {
             Seluruh data diproses di browser. Tanpa login, backend, atau database.
           </p>
           {sourceUrl ? (
-            <p className="mt-1.5 max-w-[300px] truncate font-mono text-[9px] text-faint sm:ml-auto">
-              {sourceUrl}
-            </p>
+            <a
+              href={sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1.5 inline-block max-w-full break-words font-semibold text-brand-strong underline-offset-2 transition hover:text-brand hover:underline"
+            >
+              Lihat Spreadsheet Sarpras ↗
+            </a>
           ) : null}
         </div>
       </div>
