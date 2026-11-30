@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/favicon.svg" alt="Logo Ruang ITERA" width="72" height="72" />
+</p>
+
 # Ruang ITERA
 
 Aplikasi web ringan untuk mengecek ketersediaan aula dan ruang kelas di Institut Teknologi Sumatera (ITERA). Data perizinan Sarpras dibaca langsung dari ekspor CSV Google Sheets di browser — tanpa backend, API key, atau database.
