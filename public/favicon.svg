@@ -1,8 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ruang ITERA">
-  <rect width="64" height="64" rx="15" fill="#0b2118"/>
-  <g transform="translate(16 16)" fill="none" stroke="#ddf56b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="itera-cyan" x1="18" y1="18" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#00D4FF"/>
+    </linearGradient>
+    <radialGradient id="itera-glow" cx="32" cy="30" r="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="20" fill="#0F172A"/>
+  <circle cx="32" cy="30" r="26" fill="url(#itera-glow)"/>
+  <g transform="translate(10.4 10.7) scale(1.35)" fill="none" stroke="url(#itera-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6.5 25V8.25A1.75 1.75 0 0 1 8.25 6.5H17a5.5 5.5 0 0 1 5.5 5.5v13"/>
     <path d="M6.5 25h19M12 25v-7.5h6V25"/>
   </g>
-  <circle cx="38.5" cy="26" r="2.25" fill="#ddf56b"/>
+  <circle cx="40.8" cy="24.2" r="3" fill="#38BDF8"/>
 </svg>

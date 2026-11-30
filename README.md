@@ -1,25 +1,32 @@
-<p align="center">
-  <img src="public/favicon.svg" alt="Logo Ruang ITERA" width="72" height="72" />
+<div align="center">
+
+<img src="public/favicon.svg" alt="Logo Ruang ITERA" width="96" height="96" />
+
+<h1>Ruang ITERA</h1>
+
+<p>Aplikasi web ringan dan real-time untuk mengecek ketersediaan aula, ruang kelas, labtek, dan pelataran di Institut Teknologi Sumatera (ITERA).</p>
+
+<p>
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-7.0-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+  <img alt="React" src="https://img.shields.io/badge/React-19.3-61DAFB?style=flat-square&logo=react&logoColor=0D1117" />
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-8.4-646CFF?style=flat-square&logo=vite&logoColor=white" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" />
+  <img alt="Live Google Sheets" src="https://img.shields.io/badge/Google_Sheets-Live-34A853?style=flat-square&logo=googlesheets&logoColor=white" />
 </p>
 
-# Ruang ITERA
+</div>
 
-Aplikasi web ringan untuk mengecek ketersediaan aula dan ruang kelas di Institut Teknologi Sumatera (ITERA). Data perizinan Sarpras dibaca langsung dari ekspor CSV Google Sheets di browser — tanpa backend, API key, atau database.
+## Features
 
-Demo: buka aplikasi dan data contoh akan langsung tampil.
-
-## Fitur
-
-- **Empat aula utama** — Aula C, E, F, dan GKU 1 dengan status terisi, menunggu ACC, atau tersedia.
-- **Cek ruang kelas GK1 & GK2** — cari nomor ruang tertentu atau lihat semua ruang yang muncul dalam pengajuan.
-- **Filter tanggal** — semua kegiatan yang aktif pada tanggal terpilih, termasuk kegiatan multi-hari.
-- **Pencarian bahasa alami** — misalnya `besok aula e`, `13/01/2026 seminar`, `kelas gk2`, atau `lusa lapangan`.
-- **Filter manual** — kategori lokasi dan kata kunci, lengkap dengan chip pencarian cepat.
-- **Data live** — refresh manual, auto-refresh tiap 5 menit, dan label “Terakhir diperbarui” dalam WIB.
-- **Tahan gangguan** — data terakhir tetap ditampilkan bila refresh gagal; pesan kesalahan menjelaskan penyebabnya.
+- **6 Aula Utama** — Aula Gedung C, E, F, GKU 1, GKU 2, dan GSG, lengkap dengan status terisi, menunggu ACC, atau tersedia pada tanggal terpilih.
+- **Smart Search bahasa alami** — tulis kebutuhan seperti `besok aula e`, `kelas gk2 hari ini`, `lusa labtek`, atau `13/01/2026 seminar`. Aplikasi mengenali tanggal, kategori lokasi, dan kata kunci dari kalimat biasa.
+- **Cek Ruangan per Gedung** — pilih GK1, GK2, Gedung E, Gedung F, Labtek, atau Pelataran & Outdoor, lalu cari nomor ruang tertentu atau lihat semua ruang yang muncul dalam pengajuan.
+- **Filter manual** — tanggal, kategori lokasi (aula, kelas, labtek, outdoor), dan kata kunci, lengkap dengan chip pencarian cepat.
+- **Sinkronisasi Live CSV Google Sheets** — data perizinan Sarpras dibaca langsung dari ekspor CSV publik di browser, dengan auto-refresh tiap 5 menit dan tombol refresh manual.
+- **Tahan gangguan** — data terakhir tetap ditampilkan bila refresh gagal, disertai pesan kesalahan yang menjelaskan penyebabnya.
 - **Mobile-first** — layout responsif, dialog dapat digulir, dan tidak ada overflow horizontal pada layar kecil.
 
-## Menjalankan
+## Cara Menjalankan
 
 Butuh Node.js 20.19+ atau 22.12+.
 
@@ -27,6 +34,8 @@ Butuh Node.js 20.19+ atau 22.12+.
 npm install
 npm run dev
 ```
+
+Buka alamat yang ditampilkan Vite, biasanya `http://localhost:5173`.
 
 Perintah lain:
 
@@ -36,21 +45,27 @@ npm run build   # cek TypeScript + build produksi ke dist/
 npm run preview # pratinjau hasil build
 ```
 
-## Menghubungkan Google Sheets
-
-1. Di Google Sheets, buka **File → Bagikan → Publikasikan ke web**.
-2. Pilih sheet yang dipakai, ubah format menjadi **CSV**, lalu publikasikan dan salin tautannya.
-3. Buka ikon pengaturan di header aplikasi, tempel tautan, lalu klik **Simpan & muat data**.
-
-Aplikasi juga menerima tautan `/edit` biasa dan mengubahnya menjadi URL ekspor CSV. Sheet harus dapat diakses publik; tautan yang hanya bisa dibuka akun tertentu akan gagal karena browser tidak mengirim kredensial Google.
-
-Untuk menjadikan sumber data sebagai bawaan deployment, salin `.env.example` menjadi `.env` dan isi:
+Aplikasi langsung memakai sumber CSV bawaan. Untuk mengganti sumber data, salin `.env.example` menjadi `.env` lalu isi:
 
 ```env
 VITE_SHEET_CSV_URL=https://docs.google.com/spreadsheets/d/e/.../pub?output=csv
 ```
 
-URL yang disimpan lewat dialog pengaturan diutamakan pada browser tersebut. Tombol **Gunakan data contoh** menghapus sumber tersimpan dan kembali ke dataset demo.
+Nilai environment ditanam saat build, jadi jalankan ulang `npm run dev` atau `npm run build` setelah mengubahnya.
+
+## Sumber Data
+
+Data perizinan Sarpras dibaca dari **ekspor CSV publik Google Sheets** langsung di browser — tanpa backend, API key, atau database. Sumber bawaan sudah tertanam di `src/hooks/useSheetData.ts`.
+
+Untuk memakai sheet sendiri:
+
+1. Di Google Sheets, buka **File → Bagikan → Publikasikan ke web**.
+2. Pilih sheet yang dipakai, ubah format menjadi **CSV**, lalu publikasikan dan salin tautannya.
+3. Isi `VITE_SHEET_CSV_URL` di `.env` atau di dashboard deployment, lalu build ulang aplikasi.
+
+Aplikasi juga menerima tautan `/edit` biasa dan mengubahnya menjadi URL ekspor CSV. Sheet harus dapat diakses publik; tautan yang hanya bisa dibuka akun tertentu akan gagal karena browser tidak mengirim kredensial Google.
+
+Data disinkronkan otomatis setiap 5 menit saat tab terlihat, dan bisa diperbarui manual lewat tombol refresh di header.
 
 ## Format spreadsheet
 
@@ -98,8 +113,8 @@ Jika memakai environment variable, set `VITE_SHEET_CSV_URL` di dashboard deploym
 
 - Google Sheets harus publik dan mengizinkan CORS. Pesan kesalahan akan muncul bila respons berupa HTML, ditolak, atau tidak dapat dijangkau.
 - Jadwal kuliah rutin dan penggunaan internal tanpa pengajuan **tidak** tercatat, sehingga status “tersedia” bukan jaminan ruang kosong. Selalu konfirmasi ke Sarpras.
-- Data disimpan di memori browser; tidak ada cache server. Refresh otomatis berjalan hanya saat tab terlihat.
-- Dataset demo disediakan untuk mencoba antarmuka dan bukan data perizinan resmi.
+- Status dihitung per tanggal, bukan per jam. Beberapa kegiatan dalam satu hari tetap ditampilkan sebagai satu status ruang.
+- Data diproses di memori browser; tidak ada cache server. Refresh otomatis berjalan hanya saat tab terlihat.
 
 ## Struktur
 
@@ -107,7 +122,7 @@ Jika memakai environment variable, set `VITE_SHEET_CSV_URL` di dashboard deploym
 src/
   components/   antarmuka, kartu, filter, dialog
   data/         aula utama dan dataset demo
-  hooks/        pengambilan data, auto-refresh, localStorage
+  hooks/        pengambilan data dan auto-refresh
   lib/          parser CSV, tanggal, pencarian, aturan ruang, URL sheet
   App.tsx       komposisi halaman dan perhitungan status
 public/         aset statis
